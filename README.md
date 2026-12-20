@@ -6,6 +6,31 @@ It uses the original `rf-nearby` Rust library directly, bringing Ferry’s file-
 
 You can send files and folders from RustyFiles on your desktop to a computer running only `ferry`, or use the CLI on both computers. Both devices must be on the same local network. No cloud account or background service is required.
 
+## Quick install
+
+**macOS (Intel or Apple Silicon) and Linux (x86_64, glibc)**
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/feggaa/rustyferry-cli/main/install.sh | bash
+```
+
+Requires Bash, curl, tar, `sha256sum` or `shasum`, and either `jq` or Python 3. The installer places `ferry` in `~/.ferry/bin` and adds it to your shell profile if needed. Open a new terminal or run the PATH command printed by the installer.
+
+**Windows (x64 or ARM64) — PowerShell**
+
+```powershell
+irm https://raw.githubusercontent.com/feggaa/rustyferry-cli/main/install.ps1 | iex
+```
+
+The installer places `ferry.exe` in `%LOCALAPPDATA%\RustyFerryCLI\bin` and updates your current and user PATH.
+
+Both commands run a downloaded script. You can review [install.sh](install.sh) or [install.ps1](install.ps1) first. They select the latest stable [GitHub release](https://github.com/feggaa/rustyferry-cli/releases/latest), check the archive against GitHub's SHA-256 digest before extraction, and install for your user without administrator privileges. Close any running `ferry` processes and repeat the command to update. Your pairings are kept separately.
+
+```sh
+ferry --version
+ferry --help
+```
+
 ## Install from source
 
 Use a current stable Rust toolchain, Git, and native build tools (a C compiler and linker on Linux, Xcode Command Line Tools on macOS, or Visual Studio C++ Build Tools with the Windows SDK on Windows). From this directory run:
