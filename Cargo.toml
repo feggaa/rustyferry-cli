@@ -1,0 +1,14 @@
+[package]
+name = "rustyferry-cli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Send and receive files over a local network using Ferry"
+
+[[bin]]
+name = "ferry"
+path = "src/main.rs"
+
+[dependencies]
+rf-nearby = { git = "https://github.com/gelenmedya/rustyfiles", rev = "776c229369250f14bdeda0dce1d4bd108f93346f" }
